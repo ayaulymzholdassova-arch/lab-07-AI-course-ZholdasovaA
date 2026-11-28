@@ -1,9 +1,70 @@
 # DECOMPOSITION — the task in named parts, before any code
-<!-- STUDENT: replace -->
 
-Replace this whole template with your own text. Delete the line above (the `STUDENT: replace`
-marker) once you have, and delete these instructions and the guiding questions too. Keep the
-numbered headings. Which dimension each section is graded against is in the README.
+# Lab 07 — Task Decomposition
+
+## 1. Problem Definition
+
+The goal is to find the best ordering policy for a shop using three approaches:
+- Order-up-to sweep
+- Value iteration
+- Q-learning
+
+All three methods must be compared using the same shop, discount factor, scoring rule and random seeds.
+
+## 2. Subproblem Identification
+
+### Subproblem 1: Shop Environment
+- Inputs: Shop parameters, demand probabilities, initial stock.
+- Outputs: Daily sales, remaining stock and reward.
+- Constraints: Stock cannot exceed capacity.
+- Assumptions: Orders arrive immediately and unmet demand is lost.
+
+### Subproblem 2: Order-up-to Sweep
+- Inputs: Shop environment, discount factor and random seeds.
+- Outputs: Best order-up-to level.
+- Constraints: Only levels from 0 to capacity are tested.
+- Assumptions: The method uses simulation without a transition model.
+
+### Subproblem 3: Value Iteration
+- Inputs: Transition probabilities, expected rewards and discount factor.
+- Outputs: Optimal value function and ordering policy.
+- Constraints: Only legal actions are allowed; gamma must be below 1.
+- Assumptions: The transition model is known.
+
+### Subproblem 4: Q-learning
+- Inputs: Shop environment, learning rate, exploration rate and random seed.
+- Outputs: Learned Q-table and ordering policy.
+- Constraints: Only legal actions can be selected.
+- Assumptions: The agent learns from daily experience without knowing the transition table.
+
+### Subproblem 5: Evaluation and Comparison
+- Inputs: Policies from all three methods, shop parameters and gamma.
+- Outputs: Expected discounted return, regret, runtime and comparison tables.
+- Constraints: All methods use the same scoring rule and ten seeds.
+- Assumptions: The exact expected return provides a fair comparison.
+
+### Subproblem 6: Sensitivity Analysis
+- Inputs: Original shop and a modified delivery fee.
+- Outputs: Comparison of policies under different conditions.
+- Constraints: Only one condition is changed at a time.
+- Assumptions: Other shop parameters remain unchanged.
+
+## 3. Data Flow
+
+The shop environment provides the parameters and rewards.
+
+The order-up-to sweep uses simulations.
+Value iteration uses the transition model.
+Q-learning uses experience from the environment.
+
+All three methods produce policies. These policies are evaluated using the same exact scoring function. Finally, the results are compared using regret, learning experience and computational cost.
+
+## 4. Alternative Decomposition
+
+An alternative was to divide the task by programming language functions. This was rejected because it does not clearly separate the three problem-solving approaches or explain their different inputs and outputs.
+
+The selected decomposition separates the environment, decision-making methods, evaluation and sensitivity analysis. This makes the comparison easier to understand.
+
 
 **Commit this file to your fork before you touch the notebook.** The commit order is part of the
 evidence: this document is meant to be written *before* any code, from the task as the README states it.
