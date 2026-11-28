@@ -1,9 +1,68 @@
 # JUSTIFICATION — which route, and why
-<!-- STUDENT: replace -->
+# Lab 07 — Route Justification
 
-Replace this whole template with your own text. Delete the line above (the `STUDENT: replace`
-marker) once you have, and delete these instructions and the guiding questions too. Keep the headings
-that follow. Which dimension each section is graded against is in the README.
+## 1. Recommended Route
+
+I recommend **Value Iteration** for a shop manager who knows the demand probabilities, costs and inventory rules.
+
+In the lecture shop, Value Iteration achieved an optimal score of **8,460.2 tenge** with 25,476 backups and 0 days of environment experience. It took only 0.02 seconds per run.
+
+The order-up-to sweep also achieved 8,460.2 tenge, but required 33,000 environment steps. Q-learning achieved an average score of 8,421.0 tenge, with an average regret of 39.2.
+
+Therefore, when the model is known, Value Iteration is the most efficient choice.
+
+## 2. What Changed with a Delivery Fee?
+
+I selected a fixed delivery fee of **400 tenge** because it created the largest difference between the order-up-to rule and the optimal policy.
+
+At this fee:
+- Value Iteration score: 4,568.7 tenge.
+- Order-up-to sweep score: 1,704.2 tenge.
+- Order-up-to regret: 2,864.5 tenge.
+- Q-learning average score: 4,536.9 tenge.
+- Q-learning average regret: 31.8.
+
+Value Iteration changed its policy to ordering up to 7 units when stock is 1 or less. The sweep still selected level 4.
+
+This shows that a simple fixed order-up-to level may not work well when delivery fees are high.
+
+## 3. Same-Day Budget Comparison
+
+I compared Q-learning and the sweep using the same number of available days.
+
+Q-learning had lower mean regret at every tested budget:
+
+| Days | Q-learning mean regret | Sweep mean regret |
+|---:|---:|---:|
+| 1,000 | 408.8 | 2,940.3 |
+| 3,000 | 110.4 | 2,940.3 |
+| 10,000 | 144.2 | 2,889.6 |
+| 30,000 | 30.8 | 2,864.5 |
+| 100,000 | 31.8 | 2,864.5 |
+
+At 30,000 days, Q-learning achieved a mean regret of only 30.8, compared with 2,864.5 for the sweep.
+
+The results show that Q-learning can learn a much better policy than the simple sweep when the delivery fee is high.
+
+## 4. When Would My Choice Change?
+
+I would choose Q-learning when the shop's demand model is unknown but the manager can collect enough daily experience.
+
+I would choose the order-up-to sweep when the manager needs a simple method and delivery costs are low. In the lecture shop, it achieved the same score as Value Iteration.
+
+Value Iteration is preferable when the transition model is known and reliable. However, if the model is inaccurate or unavailable, Q-learning may be more practical.
+
+## 5. Limitations
+
+The experiment uses synthetic demand probabilities and a fixed set of shop parameters. Real demand may change over time.
+
+The results also depend on the selected random seeds, learning rate, exploration rate and number of training days.
+
+Therefore, these results should not be treated as a guarantee of performance in a real shop.
+
+## 6. AI Use Declaration
+
+I used Claude AI to help understand the assignment, explain the algorithms, debug. I ran the notebook, checked the test results and used my own experiment outputs in this report. I reviewed and approved the final submission.
 
 Two rules for the whole document:
 
